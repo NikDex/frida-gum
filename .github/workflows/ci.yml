@@ -387,11 +387,6 @@ jobs:
         with:
           name: gumjs-devkit-${{ matrix.id }}
           path: build/bindings/gumjs/devkit/
-      - name: Package tests
-        run: |
-          tar -C build/tests -cf /tmp/runner.tar gum-tests data/
-          tar -C build/bindings/gumpp -rf /tmp/runner.tar libfrida-gumpp-1.0.${{ startsWith(matrix.id, 'ios-') && 'dylib' || 'so' }}
-          gzip /tmp/runner.tar
       - name: Test on Corellium iOS device
         if: matrix.id == 'ios-arm64'
         continue-on-error: true
