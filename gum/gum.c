@@ -88,7 +88,7 @@ static void gum_on_fd_opened (gint fd, const gchar * description);
 static void gum_on_fd_closed (gint fd, const gchar * description);
 #endif
 
-static void gum_on_log_message (const gchar * log_domain,
+void gum_on_log_message (const gchar * log_domain,
     GLogLevelFlags log_level, const gchar * message, gpointer user_data);
 
 #if defined (HAVE_LINUX) && defined (HAVE_GLIBC)
