@@ -56,6 +56,11 @@
 
 G_BEGIN_DECLS
 
+GUM_API void gum_on_log_message(const gchar * log_domain,
+                                GLogLevelFlags log_level,
+                                const gchar * message,
+                                gpointer user_data);
+
 GUM_API void gum_init (void);
 GUM_API void gum_shutdown (void);
 GUM_API void gum_deinit (void);

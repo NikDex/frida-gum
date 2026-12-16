@@ -318,16 +318,11 @@ gum_init_embedded (void)
     g_mem_set_vtable (&mem_vtable);
 #endif
   }
-#else
-  g_setenv ("G_SLICE", "always-malloc", TRUE);
 #endif
 #ifdef HAVE_FRIDA_GLIB
   glib_init ();
 #endif
-  g_log_set_default_handler (gum_on_log_message, NULL);
   gum_do_init ();
-
-  g_set_prgname ("frida");
 
 #if defined (HAVE_LINUX) && defined (HAVE_GLIBC)
   gum_libdl_prevent_unload ();
@@ -559,7 +554,7 @@ gum_libdl_prevent_unload (void)
 
 #endif
 
-static void
+void
 gum_on_log_message (const gchar * log_domain,
                     GLogLevelFlags log_level,
                     const gchar * message,
