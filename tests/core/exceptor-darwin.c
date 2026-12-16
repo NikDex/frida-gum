@@ -193,7 +193,7 @@ TESTCASE (thread_exception_port_should_be_left_in_place)
 
   test_exception_port_init (&runtime);
 
-  g_thread_join (g_thread_new ("exceptor-own-port", fault_with_own_thread_port,
+  g_thread_join (g_thread_new (NULL, fault_with_own_thread_port,
       &ctx));
 
   test_exception_port_deinit (&runtime);
@@ -308,7 +308,7 @@ test_exception_port_init (TestExceptionPort * self)
   g_assert_cmpint (kr, ==, KERN_SUCCESS);
 
   self->exceptions_seen = 0;
-  self->server = g_thread_new ("exceptor-test-port",
+  self->server = g_thread_new (NULL,
       (GThreadFunc) test_exception_port_serve, self);
 }
 

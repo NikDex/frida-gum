@@ -642,7 +642,7 @@ TESTCASE (attach_detach_torture)
   GThread * th;
   volatile guint n_passes = 100;
 
-  th = g_thread_new ("interceptor-test-torture",
+  th = g_thread_new (NULL,
       hit_target_function_repeatedly, (gpointer) &n_passes);
 
   g_thread_yield ();
@@ -678,7 +678,7 @@ test_interceptor_obtain_is_safe_during_teardown (void)
 
   for (i = 0; i != G_N_ELEMENTS (threads); i++)
   {
-    threads[i] = g_thread_new ("interceptor-test-obtainer",
+    threads[i] = g_thread_new (NULL,
         obtain_and_release_repeatedly, NULL);
   }
 
@@ -713,7 +713,7 @@ TESTCASE (thread_id)
   target_function (fixture->result);
   first_thread_id = fixture->listener_context[0]->last_thread_id;
 
-  g_thread_join (g_thread_new ("interceptor-test-thread-id",
+  g_thread_join (g_thread_new (NULL,
       (GThreadFunc) target_function, fixture->result));
   second_thread_id = fixture->listener_context[0]->last_thread_id;
 
@@ -728,7 +728,7 @@ TESTCASE (intercepted_free_in_thread_exit)
 {
   interceptor_fixture_attach (fixture, 0, interceptor_fixture_get_libc_free (),
       'a', 'b');
-  g_thread_join (g_thread_new ("interceptor-test-thread-exit",
+  g_thread_join (g_thread_new (NULL,
       target_nop_function_a, NULL));
 }
 
@@ -840,13 +840,13 @@ TESTCASE (ignore_other_threads)
   target_function (fixture->result);
   g_assert_cmpstr (fixture->result->str, ==, ">|<");
 
-  g_thread_join (g_thread_new ("interceptor-test-ignore-others-a",
+  g_thread_join (g_thread_new (NULL,
       (GThreadFunc) target_function, fixture->result));
   g_assert_cmpstr (fixture->result->str, ==, ">|<|");
 
   gum_interceptor_unignore_other_threads (fixture->interceptor);
 
-  g_thread_join (g_thread_new ("interceptor-test-ignore-others-b",
+  g_thread_join (g_thread_new (NULL,
       (GThreadFunc) target_function, fixture->result));
   g_assert_cmpstr (fixture->result->str, ==, ">|<|>|<");
 }
@@ -943,7 +943,7 @@ start_transaction_holder (TestTransactionHolder * holder,
   holder->inside = FALSE;
   holder->released = FALSE;
 
-  thread = g_thread_new ("interceptor-test-transaction-holder",
+  thread = g_thread_new (NULL,
       hold_transaction, holder);
 
   g_mutex_lock (&holder->mutex);
@@ -1065,7 +1065,7 @@ TESTCASE (function_data)
 
   test_function_data_listener_reset (fd_listener);
 
-  g_thread_join (g_thread_new ("interceptor-test-function-data",
+  g_thread_join (g_thread_new (NULL,
       target_nop_function_a, "bdgr"));
   g_assert_cmpuint (fd_listener->on_enter_call_count, ==, 1);
   g_assert_cmpuint (fd_listener->on_leave_call_count, ==, 1);

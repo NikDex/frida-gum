@@ -4604,7 +4604,7 @@ TESTCASE (file_apis_can_not_trigger_interceptor)
   ctx.repeat_duration = 0;
   ctx.started = 0;
   ctx.finished = 0;
-  worker_thread = g_thread_new ("script-test-worker-thread",
+  worker_thread = g_thread_new (NULL,
       invoke_target_function_int_worker, &ctx);
   while (ctx.started == 0)
     g_usleep (G_USEC_PER_SEC / 200);
@@ -5066,7 +5066,7 @@ TESTCASE (sqlite_apis_can_not_trigger_interceptor)
   ctx.repeat_duration = 0;
   ctx.started = 0;
   ctx.finished = 0;
-  worker_thread = g_thread_new ("script-test-worker-thread",
+  worker_thread = g_thread_new (NULL,
       invoke_target_function_int_worker, &ctx);
   while (ctx.started == 0)
     g_usleep (G_USEC_PER_SEC / 200);
@@ -5584,7 +5584,7 @@ TESTCASE (get_user_data_reg_returns_register_name)
 
   sdc_init (&channel);
 
-  thread = g_thread_new ("stalker-test-target",
+  thread = g_thread_new (NULL,
       run_target_for_user_data_reg_name, &channel);
   thread_id = sdc_await_thread_id (&channel);
 
@@ -5655,7 +5655,7 @@ TESTCASE (chaining_jump_can_be_put_by_transformer)
 
   sdc_init (&channel);
 
-  thread = g_thread_new ("stalker-test-target",
+  thread = g_thread_new (NULL,
       run_stalked_through_redirected_function, &channel);
   thread_id = sdc_await_thread_id (&channel);
 
@@ -5745,7 +5745,7 @@ TESTCASE (execution_can_be_traced_with_custom_transformer)
 
   sdc_init (&channel);
 
-  thread = g_thread_new ("stalker-test-target",
+  thread = g_thread_new (NULL,
       run_stalked_until_finish_confirmation, &channel);
   thread_id = sdc_await_thread_id (&channel);
 
@@ -5914,7 +5914,7 @@ TESTCASE (execution_can_be_traced_after_native_function_call_from_hook)
 
   sdc_init (&channel);
 
-  thread = g_thread_new ("stalker-test-target",
+  thread = g_thread_new (NULL,
       run_stalked_through_hooked_function, &channel);
   thread_id = sdc_await_thread_id (&channel);
 
@@ -6033,7 +6033,7 @@ TESTCASE (events_can_be_flushed_from_hook_during_drain)
   ctx.repeat_duration = 200;
   ctx.started = 0;
   ctx.finished = 0;
-  worker_thread = g_thread_new ("script-test-worker-thread",
+  worker_thread = g_thread_new (NULL,
       invoke_target_function_int_worker, &ctx);
   g_thread_join (worker_thread);
   g_assert_cmpint (ctx.finished, ==, 1);
@@ -6063,7 +6063,7 @@ TESTCASE (basic_block_can_be_invalidated_for_current_thread)
 
   sdc_init (&channel);
 
-  thread = g_thread_new ("stalker-test-target",
+  thread = g_thread_new (NULL,
       run_stalked_through_block_invalidated_in_callout, &channel);
   thread_id = sdc_await_thread_id (&channel);
 
@@ -6173,7 +6173,7 @@ TESTCASE (basic_block_can_be_invalidated_for_specific_thread)
 
   sdc_init (&channel);
 
-  thread = g_thread_new ("stalker-test-target",
+  thread = g_thread_new (NULL,
       run_stalked_through_block_invalidated_by_request, &channel);
   thread_id = sdc_await_thread_id (&channel);
 
@@ -6280,7 +6280,7 @@ TESTCASE (transform_should_be_released_after_unfollow)
 
   sdc_init (&channel);
 
-  thread = g_thread_new ("stalker-test-target",
+  thread = g_thread_new (NULL,
       run_stalked_until_finish_confirmation, &channel);
   thread_id = sdc_await_thread_id (&channel);
 
@@ -6351,7 +6351,7 @@ TESTCASE (call_can_be_probed)
 
   sdc_init (&channel);
 
-  thread = g_thread_new ("stalker-test-target",
+  thread = g_thread_new (NULL,
       run_stalked_through_target_function, &channel);
   thread_id = sdc_await_thread_id (&channel);
 
@@ -6408,7 +6408,7 @@ TESTCASE (follow_can_exclude_ranges_of_its_own)
 
   sdc_init (&channel);
 
-  thread = g_thread_new ("stalker-test-target",
+  thread = g_thread_new (NULL,
       run_stalked_through_nested_functions, &channel);
   thread_id = sdc_await_thread_id (&channel);
 
@@ -6608,7 +6608,7 @@ TESTCASE (transform_can_collect_garbage_on_other_thread)
 
   sdc_init (&channel);
 
-  thread = g_thread_new ("stalker-test-target",
+  thread = g_thread_new (NULL,
       run_stalked_through_hooked_function, &channel);
   thread_id = sdc_await_thread_id (&channel);
 
@@ -6662,7 +6662,7 @@ TESTCASE (callout_can_collect_garbage_on_other_thread)
 
   sdc_init (&channel);
 
-  thread = g_thread_new ("stalker-test-target",
+  thread = g_thread_new (NULL,
       run_stalked_through_hooked_function, &channel);
   thread_id = sdc_await_thread_id (&channel);
 
@@ -6791,7 +6791,7 @@ TESTCASE (transform_can_throw_on_other_thread)
 
   sdc_init (&channel);
 
-  thread = g_thread_new ("stalker-test-target",
+  thread = g_thread_new (NULL,
       run_stalked_through_hooked_function, &channel);
   thread_id = sdc_await_thread_id (&channel);
 
@@ -6842,7 +6842,7 @@ TESTCASE (callout_can_throw_on_other_thread)
 
   sdc_init (&channel);
 
-  thread = g_thread_new ("stalker-test-target",
+  thread = g_thread_new (NULL,
       run_stalked_through_hooked_function, &channel);
   thread_id = sdc_await_thread_id (&channel);
 
@@ -8744,7 +8744,7 @@ TESTCASE (follow_with_js_transform_rejects_uncacheable_callout_data)
   worker.workload = &workload;
   worker.checksum = 0;
 
-  thread = g_thread_new ("cache-workload", run_cache_workload_in_worker,
+  thread = g_thread_new (NULL, run_cache_workload_in_worker,
       &worker);
   thread_id = sdc_await_thread_id (&worker.channel);
 
@@ -8890,7 +8890,7 @@ TESTCASE (cached_transform_can_throw_on_other_thread)
 
   sdc_init (&channel);
 
-  thread = g_thread_new ("stalker-test-target",
+  thread = g_thread_new (NULL,
       run_stalked_through_hooked_function, &channel);
   thread_id = sdc_await_thread_id (&channel);
 
@@ -9108,7 +9108,7 @@ run_js_cache_workload (TestScriptFixture * fixture,
   worker.workload = workload;
   worker.checksum = 0;
 
-  thread = g_thread_new ("cache-workload", run_cache_workload_in_worker,
+  thread = g_thread_new (NULL, run_cache_workload_in_worker,
       &worker);
   thread_id = sdc_await_thread_id (&worker.channel);
 
@@ -9273,7 +9273,7 @@ run_js_cache_workload_on_two_threads (TestScriptFixture * fixture,
     workers[i].workload = workload;
     workers[i].checksum = 0;
 
-    threads[i] = g_thread_new ("cache-workload", run_cache_workload_in_worker,
+    threads[i] = g_thread_new (NULL, run_cache_workload_in_worker,
         &workers[i]);
     thread_ids[i] = sdc_await_thread_id (&workers[i].channel);
   }
@@ -9431,7 +9431,7 @@ test_cache_runner_start (TestCacheRunner * self,
   self->preset = 0;
   self->n_completed = 0;
 
-  self->thread = g_thread_new ("cache-runner", run_cache_runner, self);
+  self->thread = g_thread_new (NULL, run_cache_runner, self);
 
   g_mutex_lock (&self->mutex);
   while (self->thread_id == 0)
@@ -9962,9 +9962,9 @@ TESTCASE (process_threads_can_be_enumerated)
       "send(threads.length > 0);");
   EXPECT_SEND_MESSAGE_WITH ("true");
 
-  thread_a = g_thread_new ("script-test-sleeping-dummy-a", sleeping_dummy,
+  thread_a = g_thread_new (NULL, sleeping_dummy,
       &done);
-  thread_b = g_thread_new ("script-test-sleeping-dummy-b", sleeping_dummy,
+  thread_b = g_thread_new (NULL, sleeping_dummy,
       &done);
 
   COMPILE_AND_LOAD_SCRIPT ("send(Process.enumerateThreads().length >= 2);");
@@ -10010,7 +10010,7 @@ TESTCASE (process_threads_have_names)
   ctx.controller_messages = g_async_queue_new ();
   ctx.sleeper_messages = g_async_queue_new ();
 
-  thread = g_thread_new ("named-sleeper", named_sleeper, &ctx);
+  thread = g_thread_new (NULL, named_sleeper, &ctx);
   g_assert_cmpstr (g_async_queue_pop (ctx.controller_messages), ==, "ready");
 
   COMPILE_AND_LOAD_SCRIPT (
@@ -10123,7 +10123,7 @@ TESTCASE (process_modules_can_be_observed_while_hooks_use_modules)
 static void
 start_hooked_call (TestModuleObserverRace * race)
 {
-  race->caller = g_thread_new ("script-test-hooked-caller",
+  race->caller = g_thread_new (NULL,
       call_hooked_function, race);
 
   g_mutex_lock (&race->mutex);
@@ -10229,7 +10229,7 @@ start_module_load (TestModuleLoadRace * race)
 {
   gint64 deadline;
 
-  race->loader = g_thread_new ("script-test-module-loader",
+  race->loader = g_thread_new (NULL,
       load_target_module, race);
 
   deadline = g_get_monotonic_time () + (G_TIME_SPAN_SECOND / 5);
@@ -10600,7 +10600,7 @@ create_sleeping_dummy_thread_sync (gboolean * done,
 
   g_mutex_lock (&sync_data.mutex);
 
-  thread = g_thread_new ("gumjs-test-sleeping-dummy-func", sleeping_dummy_func,
+  thread = g_thread_new (NULL, sleeping_dummy_func,
       &sync_data);
 
   while (!sync_data.started)
@@ -11159,7 +11159,7 @@ TESTCASE (recv_wait_in_an_application_thread_should_not_deadlock)
   ctx.repeat_duration = 0;
   ctx.started = 0;
   ctx.finished = 0;
-  worker_thread = g_thread_new ("script-test-worker-thread",
+  worker_thread = g_thread_new (NULL,
       invoke_target_function_int_worker, &ctx);
   while (ctx.started == 0)
     g_usleep (G_USEC_PER_SEC / 200);
@@ -11266,7 +11266,7 @@ TESTCASE (recv_can_be_waited_for_from_an_application_thread)
   ctx.repeat_duration = 0;
   ctx.started = 0;
   ctx.finished = 0;
-  worker_thread = g_thread_new ("script-test-worker-thread",
+  worker_thread = g_thread_new (NULL,
       invoke_target_function_int_worker, &ctx);
   while (ctx.started == 0)
     g_usleep (G_USEC_PER_SEC / 200);
@@ -11304,10 +11304,10 @@ TESTCASE (recv_can_be_waited_for_from_two_application_threads)
   ctx.repeat_duration = 0;
   ctx.started = 0;
   ctx.finished = 0;
-  worker_thread1 = g_thread_new ("script-test-worker-thread",
+  worker_thread1 = g_thread_new (NULL,
       invoke_target_function_int_worker, &ctx);
   g_usleep (G_USEC_PER_SEC / 25);
-  worker_thread2 = g_thread_new ("script-test-worker-thread",
+  worker_thread2 = g_thread_new (NULL,
       invoke_target_function_int_worker, &ctx);
   while (ctx.started != 2)
     g_usleep (G_USEC_PER_SEC / 200);
@@ -11377,7 +11377,7 @@ TESTCASE (recv_wait_in_an_application_thread_should_throw_on_unload)
   ctx.repeat_duration = 0;
   ctx.started = 0;
   ctx.finished = 0;
-  worker_thread = g_thread_new ("script-test-worker-thread",
+  worker_thread = g_thread_new (NULL,
       invoke_target_function_int_worker, &ctx);
   while (ctx.started == 0)
     g_usleep (G_USEC_PER_SEC / 200);
@@ -11446,7 +11446,7 @@ TESTCASE (recv_wait_should_not_leak)
   ctx.repeat_duration = 3000;
   ctx.started = 0;
   ctx.finished = 0;
-  worker_thread = g_thread_new ("script-test-worker-thread",
+  worker_thread = g_thread_new (NULL,
       invoke_target_function_int_worker, &ctx);
 
   do
@@ -11806,9 +11806,9 @@ TESTCASE (crash_on_thread_holding_js_lock_should_not_deadlock)
   exceptor = gum_exceptor_obtain ();
   gum_exceptor_add (exceptor, on_exceptor_called, &crash_ctx);
 
-  worker1 = g_thread_new ("script-test-worker-thread",
+  worker1 = g_thread_new (NULL,
       invoke_target_function_int_worker, &invoke_ctx);
-  worker2 = g_thread_new ("script-test-worker-thread",
+  worker2 = g_thread_new (NULL,
       invoke_target_function_int_worker, &invoke_ctx);
 
   while (invoke_ctx.started == 0)
@@ -11897,7 +11897,7 @@ on_exceptor_called (GumExceptionDetails * details,
 
 #ifdef HAVE_DARWIN
   {
-    GThread * worker = g_thread_new ("fake-crash-handler-thread",
+    GThread * worker = g_thread_new (NULL,
         simulate_crash_handler, ctx);
     g_thread_join (worker);
   }
@@ -12578,7 +12578,7 @@ TESTCASE (listener_can_be_detached_by_destruction_mid_call)
         "});",
         target_function_trigger);
 
-    invoker_thread = g_thread_new ("script-invoker-thread",
+    invoker_thread = g_thread_new (NULL,
         invoke_target_function_trigger, &trigger);
 
     g_mutex_lock (&trigger.mutex);
@@ -12995,7 +12995,7 @@ TESTCASE (interceptor_and_js_should_not_deadlock)
     return;
   }
 
-  worker_thread = g_thread_new ("script-test-worker-thread",
+  worker_thread = g_thread_new (NULL,
       interceptor_attacher_worker, &state);
   while (state == 0)
     g_usleep (G_USEC_PER_SEC / 200);
@@ -14806,7 +14806,7 @@ TESTCASE (cmodule_can_be_used_with_stalker_callout)
 
   sdc_init (&channel);
 
-  thread = g_thread_new ("stalker-test-target",
+  thread = g_thread_new (NULL,
       run_stalked_until_finish_confirmation, &channel);
   thread_id = sdc_await_thread_id (&channel);
 
@@ -14877,7 +14877,7 @@ TESTCASE (cmodule_stalker_callout_can_call_native_callback)
 
   sdc_init (&channel);
 
-  thread = g_thread_new ("stalker-test-target",
+  thread = g_thread_new (NULL,
       run_stalked_until_finish_confirmation, &channel);
   thread_id = sdc_await_thread_id (&channel);
 
@@ -14995,7 +14995,7 @@ TESTCASE (cmodule_should_outlive_stalker_code_that_uses_it)
 
   sdc_init (&channel);
 
-  thread = g_thread_new ("stalker-test-target",
+  thread = g_thread_new (NULL,
       run_stalked_until_finish_confirmation, &channel);
   thread_id = sdc_await_thread_id (&channel);
 
@@ -17125,7 +17125,7 @@ TESTCASE (user_time_can_be_sampled_for_other_threads)
   ctx.controller_messages = g_async_queue_new ();
   ctx.sleeper_messages = g_async_queue_new ();
 
-  thread = g_thread_new ("user-time", user_time_thread_proc, &ctx);
+  thread = g_thread_new (NULL, user_time_thread_proc, &ctx);
   g_assert_cmpstr (g_async_queue_pop (ctx.controller_messages), ==, "ready1");
 
   COMPILE_AND_LOAD_SCRIPT (
@@ -17216,7 +17216,7 @@ TESTCASE (user_time_find_busy_threads)
     ctx[i].sleeper_messages = g_async_queue_new ();
     ctx[i].hot = (i == rand);
 
-    thread[i] = g_thread_new ("user-time", user_time_find_busy_thread_proc,
+    thread[i] = g_thread_new (NULL, user_time_find_busy_thread_proc,
         &ctx[i]);
 
     g_assert_cmpstr (g_async_queue_pop (ctx[i].controller_messages), ==,
@@ -17589,7 +17589,7 @@ TESTCASE (script_can_be_interrupted)
 
   script = create_endless_script (fixture);
 
-  worker = g_thread_new ("interrupt-test-loader", load_script_worker, script);
+  worker = g_thread_new (NULL, load_script_worker, script);
 
   g_usleep (G_USEC_PER_SEC / 10);
 
@@ -17609,7 +17609,7 @@ TESTCASE (script_interrupt_is_idempotent)
 
   script = create_endless_script (fixture);
 
-  worker = g_thread_new ("interrupt-test-loader", load_script_worker, script);
+  worker = g_thread_new (NULL, load_script_worker, script);
 
   g_usleep (G_USEC_PER_SEC / 10);
 
@@ -17630,7 +17630,7 @@ TESTCASE (script_can_be_terminated)
 
   script = create_endless_script (fixture);
 
-  worker = g_thread_new ("terminate-test-loader", load_script_worker, script);
+  worker = g_thread_new (NULL, load_script_worker, script);
 
   g_usleep (G_USEC_PER_SEC / 10);
 

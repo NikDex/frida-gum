@@ -129,7 +129,7 @@ TESTCASE (malloc_count)
 
   helper.sampler = fixture->sampler;
   helper.api = api;
-  helper_thread = g_thread_new ("sampler-test-malloc-count",
+  helper_thread = g_thread_new (NULL,
       malloc_count_helper_thread, &helper);
 
   interceptor = gum_interceptor_obtain ();

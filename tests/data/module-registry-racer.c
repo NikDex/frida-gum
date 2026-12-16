@@ -36,7 +36,7 @@ main (void)
 
   for (i = 0; i != G_N_ELEMENTS (threads); i++)
   {
-    threads[i] = g_thread_new ("registry-racer", count_modules_once_started,
+    threads[i] = g_thread_new (NULL, count_modules_once_started,
         &race);
   }
 

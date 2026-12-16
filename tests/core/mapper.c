@@ -434,7 +434,7 @@ TESTCASE (tls_storage_is_per_thread)
   g_assert_cmphex (ctx.get (), ==, 0xaaaa);
 
   ctx.observed_initial = 0;
-  thread = g_thread_new ("tls-probe", gum_test_tls_thread, &ctx);
+  thread = g_thread_new (NULL, gum_test_tls_thread, &ctx);
   g_thread_join (thread);
 
   g_assert_cmphex (ctx.observed_initial, ==, 0x1234);
@@ -465,7 +465,7 @@ TESTCASE (tls_storage_for_multiple_modules)
 
   multi.observed_a = 0;
   multi.observed_b = 0;
-  thread = g_thread_new ("tls-multi", gum_test_multi_tls_thread, &multi);
+  thread = g_thread_new (NULL, gum_test_multi_tls_thread, &multi);
   g_thread_join (thread);
   g_assert_cmphex (multi.observed_a, ==, 0x1234);
   g_assert_cmphex (multi.observed_b, ==, 0x1234);
@@ -476,7 +476,7 @@ TESTCASE (tls_storage_for_multiple_modules)
   solo.set = GSIZE_TO_POINTER (
       gum_mapper_resolve (b.mapper, "gum_test_mapper_tls_set"));
   solo.observed_initial = 0;
-  thread = g_thread_new ("tls-solo", gum_test_tls_thread, &solo);
+  thread = g_thread_new (NULL, gum_test_tls_thread, &solo);
   g_thread_join (thread);
   g_assert_cmphex (solo.observed_initial, ==, 0x1234);
 

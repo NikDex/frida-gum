@@ -85,7 +85,7 @@ TESTCASE (tlv_storage_is_per_thread)
   g_assert_cmpuint (target.bump (), ==, 44);
 
   result.target = &target;
-  thread = g_thread_new ("tlv-thread", gum_test_tlv_thread_func, &result);
+  thread = g_thread_new (NULL, gum_test_tlv_thread_func, &result);
   g_thread_join (thread);
 
   g_assert_cmpuint (result.value, ==, 43);
@@ -111,7 +111,7 @@ TESTCASE (tlv_storage_is_freed_on_thread_exit)
   result.address = NULL;
   gum_test_free_probe_start (&probe, &result.address);
 
-  thread = g_thread_new ("tlv-thread", gum_test_tlv_thread_func, &result);
+  thread = g_thread_new (NULL, gum_test_tlv_thread_func, &result);
   g_thread_join (thread);
 
   gum_test_free_probe_stop (&probe);

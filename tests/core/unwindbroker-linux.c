@@ -47,7 +47,7 @@ TESTCASE (exceptions_are_safe_during_activation)
   state.running = TRUE;
   for (i = 0; i != G_N_ELEMENTS (threads); i++)
   {
-    threads[i] = g_thread_new ("unwind-broker-thrower", gum_test_thrower,
+    threads[i] = g_thread_new (NULL, gum_test_thrower,
         &state);
   }
   while (g_atomic_int_get (&state.throw_count) == 0)

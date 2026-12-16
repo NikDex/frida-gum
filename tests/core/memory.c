@@ -1372,7 +1372,7 @@ TESTCASE (patch_code_does_not_apply_while_threads_suspended)
   g_atomic_int_set (&gum_patch_holder_ready, 0);
   g_atomic_int_set (&gum_patch_holder_release, 0);
 
-  holder = g_thread_new ("patch-lock-holder", gum_patch_lock_holder, NULL);
+  holder = g_thread_new (NULL, gum_patch_lock_holder, NULL);
   while (g_atomic_int_get (&gum_patch_holder_ready) == 0)
     g_thread_yield ();
 

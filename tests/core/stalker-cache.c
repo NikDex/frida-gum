@@ -1562,11 +1562,11 @@ TESTCASE (reserved_cells_should_ignore_recycled_thread_blocks)
   {
     RecycledTlsThread thread;
 
-    g_thread_join (g_thread_new ("stalker-scribbler",
+    g_thread_join (g_thread_new (NULL,
         scribble_on_reserved_cells, NULL));
 
     thread.stalker = fixture->stalker;
-    g_thread_join (g_thread_new ("stalker-recycler", follow_on_recycled_block,
+    g_thread_join (g_thread_new (NULL, follow_on_recycled_block,
         &thread));
 
     n_stale_cells += thread.n_stale_cells;
@@ -2182,7 +2182,7 @@ TESTCASE (cache_should_not_duplicate_blocks_committed_by_other_process)
 
   gum_stalker_follow_me (stalker, transformer, NULL);
   result = cache_workload (iterations);
-  thread = g_thread_new ("stalker-test-helper", run_cold_cache_helper,
+  thread = g_thread_new (NULL, run_cold_cache_helper,
       &helper);
   g_thread_join (thread);
   gum_stalker_unfollow_me (stalker);
@@ -2215,7 +2215,7 @@ TESTCASE (cache_lock_should_exclude_other_process)
   write_lock_helper_state (handle, CACHE_LOCK_HELPER_IDLE);
   _gum_stalker_cache_fs_lock (handle);
 
-  thread = g_thread_new ("stalker-test-lock-helper",
+  thread = g_thread_new (NULL,
       run_contending_lock_helper, path);
   wait_for_lock_helper_to_start (handle);
   g_usleep (CACHE_LOCK_CONTENTION_TIME);
@@ -7450,7 +7450,7 @@ run_cache_workload_from_image_beside_peer (const gchar * cache_dir,
 
   gum_stalker_follow_me (run.stalker, peer_transformer, peer_sink);
   cache_workload (iterations);
-  thread = g_thread_new ("stalker-test-peer", run_cache_peer, &run);
+  thread = g_thread_new (NULL, run_cache_peer, &run);
   g_thread_join (thread);
   gum_stalker_unfollow_me (run.stalker);
 
@@ -7561,7 +7561,7 @@ spin_loop_start (SpinLoop * self,
   self->stop = FALSE;
   self->rounds = 0;
   self->followed = FALSE;
-  self->thread = g_thread_new ("stalker-test-spinner", run_spin_loop, self);
+  self->thread = g_thread_new (NULL, run_spin_loop, self);
   while (self->thread_id == 0)
     g_thread_yield ();
 
@@ -7714,7 +7714,7 @@ cache_worker_start (CacheWorker * self,
 {
   wait_loop_init (&self->loop, kind);
 
-  self->thread = g_thread_new ("stalker-test-worker", run_cache_worker, self);
+  self->thread = g_thread_new (NULL, run_cache_worker, self);
   while (self->loop.thread_id == 0)
     g_thread_yield ();
 
@@ -9157,7 +9157,7 @@ run_late_link_workload (const gchar * cache_dir,
   gum_stalker_set_observer (stalker, GUM_STALKER_OBSERVER (observer));
   run->result = cache_workload (iterations);
   if (run->midway != NULL)
-    g_thread_join (g_thread_new ("stalker-test-midway", run->midway, run));
+    g_thread_join (g_thread_new (NULL, run->midway, run));
   if (run->invalidate_leaf)
     gum_stalker_invalidate (stalker, cache_workload_leaf);
   if (run->hammer_leaf)
@@ -9203,7 +9203,7 @@ start_door_hammer (DoorHammer * hammer,
   hammer->n_invalidations = 0;
   hammer->gate_visits_before = _gum_stalker_get_entry_gate_visits (stalker);
   hammer->thread =
-      g_thread_new ("stalker-test-door-hammer", hammer_leaf, hammer);
+      g_thread_new (NULL, hammer_leaf, hammer);
 }
 
 static gpointer
@@ -11614,7 +11614,7 @@ load_late_static_tls (GumStalker * stalker,
     t->get_block = get_block;
     t->size = size;
     t->pattern = 0x5a ^ i;
-    handles[i] = g_thread_new ("stalker-late-tls",
+    handles[i] = g_thread_new (NULL,
         fill_late_static_tls_while_followed, t);
   }
   for (i = 0; i != STATIC_TLS_N_THREADS; i++)
@@ -12098,7 +12098,7 @@ skip_if_threads_cannot_be_modified (void)
   parked.thread_id = 0;
   parked.released = FALSE;
 
-  thread = g_thread_new ("stalker-test-parked", park_until_released, &parked);
+  thread = g_thread_new (NULL, park_until_released, &parked);
   while (parked.thread_id == 0)
     g_thread_yield ();
   test_util_await_thread_parked (parked.thread_id);

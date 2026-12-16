@@ -1075,7 +1075,7 @@ TESTCASE (follow_thread)
 
   sdc_init (&channel);
 
-  thread = g_thread_new ("stalker-test-target", run_stalked_briefly, &channel);
+  thread = g_thread_new (NULL, run_stalked_briefly, &channel);
   thread_id = sdc_await_thread_id (&channel);
 
   fixture->sink->mask = GUM_EXEC | GUM_CALL | GUM_RET;
@@ -1154,7 +1154,7 @@ TESTCASE (follow_thread_at_start_of_mapping)
   loop.thread_id = 0;
   loop.stop = FALSE;
 
-  thread = g_thread_new ("stalker-test-loop", run_stalked_loop, &loop);
+  thread = g_thread_new (NULL, run_stalked_loop, &loop);
   while (loop.thread_id == 0)
     g_thread_yield ();
 
@@ -1213,7 +1213,7 @@ TESTCASE (follow_thread_should_restart_interrupted_read)
   g_assert_cmpint (sigaction (SIGUSR2, &action, &previous_action), ==, 0);
   restart_signals = 0;
 
-  thread = g_thread_new ("stalker-test-read", perform_restartable_read, &call);
+  thread = g_thread_new (NULL, perform_restartable_read, &call);
   while (call.thread_id == 0)
     g_usleep (1000);
   await_waiting_thread (call.thread_id);
@@ -1270,7 +1270,7 @@ TESTCASE (run_on_thread_should_restart_read_interrupted_by_signal)
   g_assert_cmpint (sigaction (SIGUSR2, &action, &previous_action), ==, 0);
   restart_signals = 0;
 
-  thread = g_thread_new ("stalker-test-read", perform_restartable_read, &call);
+  thread = g_thread_new (NULL, perform_restartable_read, &call);
   while (call.thread_id == 0)
     g_usleep (1000);
   await_waiting_thread (call.thread_id);
@@ -2405,7 +2405,7 @@ native_return_thread_start (NativeReturnThread * self,
 
   self->thread_id = 0;
   self->result = -1;
-  self->thread = g_thread_new ("stalker-test-native", run_native_return_thread,
+  self->thread = g_thread_new (NULL, run_native_return_thread,
       self);
   while (self->thread_id == 0)
     g_thread_yield ();
@@ -3895,7 +3895,7 @@ TESTCASE (recompiled_block_should_stay_intact_for_thread_parked_in_it)
   run.transformer = transformer;
   run.func = code.func;
   run.parking = &parked;
-  thread = g_thread_new ("stalker-test-parked", run_parked_func, &run);
+  thread = g_thread_new (NULL, run_parked_func, &run);
   while (!g_atomic_int_get (&parked.parked))
     g_thread_yield ();
 
@@ -3987,7 +3987,7 @@ sharing_thread_start (SharingThread * self,
   self->late_result = 0;
   self->events_before = 0;
   self->events_after = 0;
-  self->thread = g_thread_new ("stalker-test-sharer", run_sharing_thread, self);
+  self->thread = g_thread_new (NULL, run_sharing_thread, self);
 }
 
 static void
@@ -4080,7 +4080,7 @@ sharing_loop_start (SharingLoop * self,
   self->followed = FALSE;
   self->iterations = 0;
   self->seen_version = 0;
-  self->thread = g_thread_new ("stalker-test-sharer", run_sharing_loop, self);
+  self->thread = g_thread_new (NULL, run_sharing_loop, self);
   while (self->thread_id == 0)
     g_thread_yield ();
 
@@ -4614,7 +4614,7 @@ spinner_thread_start (SpinnerThread * self,
   self->stop = FALSE;
   self->iterations = 0;
   self->mismatches = 0;
-  self->thread = g_thread_new ("stalker-test-spinner", run_spinner_thread,
+  self->thread = g_thread_new (NULL, run_spinner_thread,
       self);
   while (!self->started)
     g_thread_yield ();
@@ -4956,7 +4956,7 @@ summon_spinner_start (SummonSpinner * self,
   self->spin = spin;
   self->park_first = park_first;
 
-  self->thread = g_thread_new ("stalker-test-summon", run_summon_spinner,
+  self->thread = g_thread_new (NULL, run_summon_spinner,
       self);
   while (!g_atomic_int_get (&self->parked))
     g_thread_yield ();
@@ -5090,7 +5090,7 @@ summon_hot_spinner_start (SummonSpinner * self,
   self->transformer = transformer;
   self->spin = code->hot_spin;
 
-  self->thread = g_thread_new ("stalker-test-hot", run_summon_spinner, self);
+  self->thread = g_thread_new (NULL, run_summon_spinner, self);
   while (!g_atomic_int_get (&self->parked))
     g_thread_yield ();
 }
@@ -5128,7 +5128,7 @@ summon_reader_start (SummonSpinner * self,
   self->spin = code->read_spin;
   self->read_source = source;
 
-  self->thread = g_thread_new ("stalker-test-reader", run_summon_spinner,
+  self->thread = g_thread_new (NULL, run_summon_spinner,
       self);
   while (!g_atomic_int_get (&self->parked))
     g_thread_yield ();
@@ -5510,7 +5510,7 @@ run_followed_without_unfollow (GumStalker * stalker,
 {
   ResumeRun run = { stalker, func };
 
-  g_thread_join (g_thread_new ("stalker-test-abandoner",
+  g_thread_join (g_thread_new (NULL,
       run_followed_resume_func, &run));
 
   while (gum_stalker_garbage_collect (stalker))
@@ -5540,7 +5540,7 @@ TESTCASE (unfollow_should_handle_terminated_thread)
 
     sdc_init (&channel);
 
-    thread = g_thread_new ("stalker-test-target", run_stalked_into_termination,
+    thread = g_thread_new (NULL, run_stalked_into_termination,
         &channel);
     thread_id = sdc_await_thread_id (&channel);
 
@@ -5596,7 +5596,7 @@ TESTCASE (refollow_should_take_effect_after_blocking_read)
 
   wait_loop_init (&loop, TEST_WAIT_READ);
 
-  thread = g_thread_new ("stalker-test-loop", run_wait_loop, &loop);
+  thread = g_thread_new (NULL, run_wait_loop, &loop);
   while (loop.thread_id == 0)
     g_thread_yield ();
 
@@ -5653,7 +5653,7 @@ test_unfollow_of_looping_thread (TestStalkerFixture * fixture,
 
   wait_loop_init (&loop, kind);
 
-  thread = g_thread_new ("stalker-test-loop", run_wait_loop, &loop);
+  thread = g_thread_new (NULL, run_wait_loop, &loop);
   while (loop.thread_id == 0)
     g_thread_yield ();
 
@@ -5691,7 +5691,7 @@ TESTCASE (unfollow_should_handle_thread_waking_into_pending_follow)
 
   wait_loop_init (&loop, TEST_WAIT_CONDITION);
 
-  thread = g_thread_new ("stalker-test-loop", run_wait_loop, &loop);
+  thread = g_thread_new (NULL, run_wait_loop, &loop);
   while (loop.thread_id == 0)
     g_thread_yield ();
 
@@ -5749,7 +5749,7 @@ test_follow_of_running_thread (TestStalkerFixture * fixture,
 
   wait_loop_init (&loop, TEST_WAIT_NONE);
 
-  thread = g_thread_new ("stalker-test-loop", run_wait_loop, &loop);
+  thread = g_thread_new (NULL, run_wait_loop, &loop);
   while (loop.thread_id == 0)
     g_thread_yield ();
 
@@ -6034,7 +6034,7 @@ TESTCASE (garbage_collection_should_wait_for_departing_thread)
 
   observer = g_object_new (TEST_TYPE_DEPARTURE_OBSERVER, NULL);
   observer->stalker = stalker;
-  collector = g_thread_new ("stalker-test-collector",
+  collector = g_thread_new (NULL,
       collect_garbage_during_departure, observer);
 
   gum_stalker_follow_me (stalker, NULL, GUM_EVENT_SINK (fixture->sink));
@@ -7186,7 +7186,7 @@ exercise_thread_start (ExerciseThread * self,
   self->sink->mask = mask;
 
   sdc_init (&self->channel);
-  self->thread = g_thread_new ("stalker-test-exerciser", run_exercise_thread,
+  self->thread = g_thread_new (NULL, run_exercise_thread,
       self);
   sdc_await_run_confirmation (&self->channel);
 }
@@ -7254,7 +7254,7 @@ compare_ints (gconstpointer a,
 static GUM_NOINLINE void
 scan_generated_code_from_other_thread (ExecCtxReferenceScan * scan)
 {
-  g_thread_join (g_thread_new ("stalker-scan", scan_generated_code, scan));
+  g_thread_join (g_thread_new (NULL, scan_generated_code, scan));
 }
 
 static gpointer
@@ -8137,7 +8137,7 @@ start_invalidation_target (InvalidationTarget * target,
 
   sdc_init (channel);
 
-  target->thread = g_thread_new ("stalker-invalidation-target",
+  target->thread = g_thread_new (NULL,
       run_stalked_until_finished, target);
   target->thread_id = sdc_await_thread_id (channel);
 
@@ -8548,7 +8548,7 @@ blocking_call_loop_start (BlockingCallLoop * self,
   self->phase = BLOCKING_CALL_IDLE;
   self->blocker = blocking_call_loop_write_blocker (self);
 
-  self->thread = g_thread_new ("stalker-test-blocking-call",
+  self->thread = g_thread_new (NULL,
       run_blocking_call_loop, self);
   while (self->thread_id == 0)
     g_usleep (1000);
@@ -8740,7 +8740,7 @@ TESTCASE (entry_should_be_rerouted_while_executing)
   spinner.original = GUM_POINTER_TO_FUNCPTR (RerouteFunc, code);
   spinner.replacement = GUM_POINTER_TO_FUNCPTR (RerouteFunc, code + 8);
 
-  thread = g_thread_new ("stalker-test-reroute-spinner", run_reroute_spinner,
+  thread = g_thread_new (NULL, run_reroute_spinner,
       &spinner);
   while (spinner.thread_id == 0)
     g_usleep (1000);
@@ -9690,7 +9690,7 @@ embedded_address_leaf_b (guint x)
 static GUM_NOINLINE void
 scan_from_excluded_code (EmbeddedAddressScan * scan)
 {
-  g_thread_join (g_thread_new ("stalker-scan", scan_for_embedded_addresses,
+  g_thread_join (g_thread_new (NULL, scan_for_embedded_addresses,
       scan));
 }
 
@@ -12619,7 +12619,7 @@ megamorphic_thread_start (MegamorphicThread * self,
   self->stalker = stalker;
   self->run = run;
 
-  self->thread = g_thread_new ("stalker-test-megamorphic",
+  self->thread = g_thread_new (NULL,
       run_megamorphic_thread, self);
 }
 
@@ -14712,7 +14712,7 @@ guarded_stack_probe_run_on_thread (GuardedStackProbe * self)
   GThread * thread;
   guint i;
 
-  thread = g_thread_new ("stalker-test-guarded-probe",
+  thread = g_thread_new (NULL,
       guarded_stack_probe_thread_main, self);
   while (g_atomic_pointer_get (&self->flags[GUARDED_STACK_PROBE_RUNNING]) ==
       0)
@@ -14760,7 +14760,7 @@ guarded_stack_probe_summon (GuardedStackProbe * self)
   GThread * thread;
 
   sharer.stalker = self->stalker;
-  thread = g_thread_new ("stalker-test-probe-sharer", run_stack_probe_sharer,
+  thread = g_thread_new (NULL, run_stack_probe_sharer,
       &sharer);
   while (!g_atomic_int_get (&sharer.running))
     g_usleep (1000);
@@ -15154,7 +15154,7 @@ TESTCASE (try_and_catch_through_nested_excluded_calls)
   gum_stalker_exclude (fixture->stalker, &range);
 
   nested_throw_stalker = fixture->stalker;
-  g_thread_join (g_thread_new ("stalker-test-thrower",
+  g_thread_join (g_thread_new (NULL,
       run_try_and_catch_through_nested_excluded, &val));
   while (gum_stalker_garbage_collect (fixture->stalker))
     g_thread_yield ();
@@ -15325,7 +15325,7 @@ create_sleeping_dummy_thread_sync (gboolean * done,
 
   g_mutex_lock (&sync_data.mutex);
 
-  thread = g_thread_new ("sleepy", sleeping_dummy, &sync_data);
+  thread = g_thread_new (NULL, sleeping_dummy, &sync_data);
 
   while (!sync_data.started)
     g_cond_wait (&sync_data.cond, &sync_data.mutex);
@@ -15553,7 +15553,7 @@ start_looping_thread (WaitLoop * loop,
 {
   wait_loop_init (loop, kind);
 
-  *thread = g_thread_new ("stalker-test-loop", run_wait_loop, loop);
+  *thread = g_thread_new (NULL, run_wait_loop, loop);
   while (loop->thread_id == 0)
     g_thread_yield ();
 }
@@ -15675,7 +15675,7 @@ TESTCASE (run_on_thread_should_keep_follow_attached)
   gint64 deadline;
 
   wait_loop_init (&loop, TEST_WAIT_NONE);
-  thread = g_thread_new ("stalker-test-loop", run_wait_loop, &loop);
+  thread = g_thread_new (NULL, run_wait_loop, &loop);
   while (loop.thread_id == 0)
     g_thread_yield ();
 
@@ -15945,7 +15945,7 @@ TESTCASE (run_on_thread_should_reach_deactivated_thread)
   target.deactivated = FALSE;
   target.stop = FALSE;
 
-  thread = g_thread_new ("stalker-test-deactivated", run_deactivated_thread,
+  thread = g_thread_new (NULL, run_deactivated_thread,
       &target);
   while (!g_atomic_int_get (&target.deactivated))
     g_usleep (1000);
@@ -16002,7 +16002,7 @@ TESTCASE (run_on_thread_should_reach_thread_in_signal_handler)
   sigemptyset (&action.sa_mask);
   g_assert_cmpint (sigaction (SIGUSR2, &action, &previous_action), ==, 0);
 
-  thread = g_thread_new ("stalker-test-signal", run_signal_parking_loop,
+  thread = g_thread_new (NULL, run_signal_parking_loop,
       &parking);
   while (parking.thread_id == 0)
     g_thread_yield ();
@@ -16138,7 +16138,7 @@ sentinel_loop_start (SentinelLoop * self)
 
   gum_memory_mark_code (self->code, self->code_size);
 
-  self->thread = g_thread_new ("sentinel-loop", run_sentinel_loop, self);
+  self->thread = g_thread_new (NULL, run_sentinel_loop, self);
   sentinel_loop_await_progress (self);
 }
 
@@ -16346,7 +16346,7 @@ system_call_loop_start (SystemCallLoop * self)
 
   gum_memory_mark_code (self->code, self->code_size);
 
-  self->thread = g_thread_new ("system-call-loop", run_system_call_loop, self);
+  self->thread = g_thread_new (NULL, run_system_call_loop, self);
   system_call_loop_await_progress (self);
 }
 
@@ -16433,7 +16433,7 @@ check_restart_of_blocking_call (TestStalkerFixture * fixture,
   call.kind = kind;
   g_assert_cmpint (pipe (call.fds), ==, 0);
 
-  call.thread = g_thread_new ("blocking-call", perform_blocking_call, &call);
+  call.thread = g_thread_new (NULL, perform_blocking_call, &call);
   while (call.thread_id == 0)
     g_usleep (1000);
   await_blocked_thread (call.thread_id);
@@ -16538,7 +16538,7 @@ watchdog_start (Watchdog * self,
   g_cond_init (&self->cond);
   self->stopped = FALSE;
   self->deadline = g_get_monotonic_time () + (seconds * G_USEC_PER_SEC);
-  self->thread = g_thread_new ("watchdog", watchdog_run, self);
+  self->thread = g_thread_new (NULL, watchdog_run, self);
 }
 
 static gpointer
@@ -16750,7 +16750,7 @@ TESTCASE (thread_created_by_followed_thread_should_be_followable)
 
   gum_stalker_follow_me (fixture->stalker, NULL, NULL);
   parent_base = get_segment_base ();
-  thread = g_thread_new ("stalker-segment-base", report_inherited_segment_base,
+  thread = g_thread_new (NULL, report_inherited_segment_base,
       &target);
   gum_stalker_unfollow_me (fixture->stalker);
   thread_id = sdc_await_thread_id (&target.channel);
@@ -16817,7 +16817,7 @@ TESTCASE (thread_owning_segment_base_should_stay_unfollowed)
   target.foreign_base[0] = SEGMENT_BASE_SENTINEL;
   sdc_init (&target.channel);
 
-  thread = g_thread_new ("stalker-segment-owner",
+  thread = g_thread_new (NULL,
       refuse_follow_while_owning_segment_base, &target);
   thread_id = sdc_await_thread_id (&target.channel);
 

@@ -474,7 +474,7 @@ gum_exceptor_backend_ensure_server (GumExceptorBackend * self)
         MACH_MSG_TYPE_MAKE_SEND);
     mach_port_insert_member (self_task, self->control_port, self->port_set);
 
-    self->server_thread = g_thread_new ("gum-exception-server",
+    self->server_thread = g_thread_new (NULL,
         (GThreadFunc) gum_exceptor_backend_serve, self);
   }
 

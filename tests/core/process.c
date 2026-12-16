@@ -882,7 +882,7 @@ TESTCASE (process_ranges_exclude_cloaked)
 TESTCASE (thread_ranges_can_be_enumerated)
 {
   inspect_thread_ranges ();
-  g_thread_join (g_thread_new ("prober-thread", probe_thread, NULL));
+  g_thread_join (g_thread_new (NULL, probe_thread, NULL));
 }
 
 static gpointer
@@ -933,7 +933,7 @@ TESTCASE (internal_thread_leaves_no_stack_contents_behind)
     probe.marker[i] = 0xa5 ^ i;
   probe.marker_address = NULL;
 
-  g_thread_join (g_thread_new ("leaky-thread", leave_marker_on_stack, &probe));
+  g_thread_join (g_thread_new (NULL, leave_marker_on_stack, &probe));
 
   if (!probe.thread_was_cloaked)
   {
@@ -980,7 +980,7 @@ TESTCASE (adopted_thread_can_be_finalized)
   pthread_t thread;
   gboolean adopted = FALSE;
 
-  g_thread_join (g_thread_new ("probe", check_thread_is_cloaked,
+  g_thread_join (g_thread_new (NULL, check_thread_is_cloaked,
       &callbacks_installed));
   if (!callbacks_installed)
   {
@@ -1028,7 +1028,7 @@ TESTCASE (modified_thread_should_keep_result_of_system_call)
   reader.thread_id = 0;
   reader.result = -1;
 
-  thread = g_thread_new ("process-test-reader", read_one_byte, &reader);
+  thread = g_thread_new (NULL, read_one_byte, &reader);
   while (reader.thread_id == 0)
     g_thread_yield ();
   test_util_await_thread_parked (reader.thread_id);
@@ -1079,12 +1079,12 @@ TESTCASE (thread_holding_loader_lock_can_be_modified)
   gint64 deadline;
   gboolean modified_while_held;
 
-  holder_thread = g_thread_new ("process-test-loader-lock", hold_loader_lock,
+  holder_thread = g_thread_new (NULL, hold_loader_lock,
       &holder);
   while (!g_atomic_int_get (&holder.inside))
     g_thread_yield ();
 
-  modifier_thread = g_thread_new ("process-test-modifier",
+  modifier_thread = g_thread_new (NULL,
       modify_loader_lock_holder, &holder);
 
   deadline = g_get_monotonic_time () +
